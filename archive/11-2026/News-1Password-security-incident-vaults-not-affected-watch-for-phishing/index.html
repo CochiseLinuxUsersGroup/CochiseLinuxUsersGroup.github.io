@@ -1,0 +1,58 @@
+---
+layout: default
+title: "[News] 1Password security incident - vaults not affected, watch for phishing | CLUG Mailing List Archive"
+description: "[News] 1Password security incident - vaults not affected, watch for phishing — 1 message &middot; started by Devi Garcia on Nov 26, 2026 from the cochiselinux mailing list archive."
+---
+
+<header class="special container">
+    <span class="icon fa-envelope-o"></span>
+    <h1>[News] 1Password security incident - vaults not affected, watch for phishing</h1>
+    <p>1 message &middot; started by Devi Garcia on Nov 26, 2026</p>
+</header>
+
+<section class="wrapper style1 container">
+    <div class="row">
+        <div class="12u">
+            {% raw %}
+
+<div class="mail-card" style="margin-left:0em;">
+    <h3><span class="icon fa-envelope-o"></span> [News] 1Password security incident - vaults not affected, watch for phishing</h3>
+    <p style="font-size:0.85em;"><em>From Devi Garcia &middot; Nov 26, 2026</em></p>
+    <div class="mail-body">
+
+
+
+
+
+
+
+
+
+
+
+  1Password disclosed a security incident involving its backend systems.<br>If you use 1Password, here is what matters:<br><br>- What happened: on Nov 19, 2026, an attacker got into an employee&#x27;s<br>corporate GitHub account and pushed malicious code to backend<br>services, which downloaded administrative data for a subset of users -<br>names, email addresses, account/user IDs, and creation/last sign-in<br>times, plus some non-secret metadata.<br>- What was NOT affected: your vaults and everything in them, the keys<br>that protect them, your account password and Secret Key (1Password<br>does not store them), account recovery keys, and the apps and browser<br>extensions.<br>- One wrinkle: tokens in certain emailed invite/provisioning/recovery<br>links were exposed, but only for a small number of users who were<br>notified directly. A token alone cannot access an account - it needs<br>an SSO sign-in or a code sent to your email. 1Password has lengthened<br>those codes from 6 digits to 10 alphanumeric characters.<br>- What 1Password did: disabled the affected GitHub account, revoked<br>the stolen token, rotated all internal credentials that may have been<br>exposed, tightened GitHub/CI/CD/endpoint controls, and brought in<br>independent experts to validate the cleanup. They say they have found<br>no evidence of account takeovers using the exposed tokens.<br>- What to do: be extra cautious about phishing - unexpected emails,<br>texts, or calls mentioning 1Password, invitations, or account<br>recovery. 1Password will never ask for your password or Secret Key;<br>only enter them in the official app or on 1password.com, and only when<br>you opened it yourself. Report anything suspicious to<br>support@wxyz.<br><br>Full update: https://1password.com/blog/update-on-nov-2026-security-incident<br><br>
+--------------------------------------------------------------------
+Cochise Linux Users Group Mailing List - cochiselinux@wxyz
+For more information:  https://cochiselinuxusergroup.org/
+Discord: https://discord.gg/ym2hCH5FSk
+Mailing List Archive: https://www.freelists.org/archive/cochiselinux
+To unsubscribe: //www.freelists.org/list/cochiselinux
+
+
+
+
+    </div>
+    <p style="font-size:0.8em; margin-bottom:0.25em;">
+        <a href="https://www.freelists.org/post/cochiselinux/News-1Password-security-incident-vaults-not-affected-watch-for-phishing" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> View original on FreeLists</a>
+    </p>
+</div>
+
+            {% endraw %}
+        </div>
+    </div>
+    <hr />
+<p style="text-align:center; font-size:0.9em;"><a href="../Cochise-Linux-User-Group-Meeting/"><i class="fa fa-chevron-left"></i> Previous thread</a> &middot; <a href="../News-APT-vulnerability-CVE2026109518-High-severity-Ubuntu-fixes-available/">Next thread <i class="fa fa-chevron-right"></i></a></p>
+    <p style="text-align:center; font-size:0.9em;">
+        <a href="../"><i class="fa fa-archive"></i> Back to November 2026</a>
+    </p>
+</section>

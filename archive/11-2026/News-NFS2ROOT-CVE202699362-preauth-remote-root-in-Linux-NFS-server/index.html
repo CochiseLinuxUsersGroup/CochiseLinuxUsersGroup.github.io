@@ -1,0 +1,58 @@
+---
+layout: default
+title: "[News] NFS2ROOT (CVE-2026-99362) - pre-auth remote root in Linux NFS server | CLUG Mailing List Archive"
+description: "[News] NFS2ROOT (CVE-2026-99362) - pre-auth remote root in Linux NFS server — 1 message &middot; started by Devi Garcia on Nov 26, 2026 from the cochiselinux mailing list archive."
+---
+
+<header class="special container">
+    <span class="icon fa-envelope-o"></span>
+    <h1>[News] NFS2ROOT (CVE-2026-99362) - pre-auth remote root in Linux NFS server</h1>
+    <p>1 message &middot; started by Devi Garcia on Nov 26, 2026</p>
+</header>
+
+<section class="wrapper style1 container">
+    <div class="row">
+        <div class="12u">
+            {% raw %}
+
+<div class="mail-card" style="margin-left:0em;">
+    <h3><span class="icon fa-envelope-o"></span> [News] NFS2ROOT (CVE-2026-99362) - pre-auth remote root in Linux NFS server</h3>
+    <p style="font-size:0.85em;"><em>From Devi Garcia &middot; Nov 26, 2026</em></p>
+    <div class="mail-body">
+
+
+
+
+
+
+
+
+
+
+
+  If any of your servers or your NAS share folders over NFS, this one is<br>worth five minutes today.<br><br>CVE-2026-99362, named NFS2ROOT by the researchers at OpenSec, is a<br>flaw in the Linux kernel&#x27;s NFS server (nfsd). It goes back to Linux<br>3.16 and affects hosts that export NFSv4.1 or 4.2 with tcp/2049<br>reachable. Red Hat rates it Critical: an unauthenticated remote<br>attacker can corrupt kernel memory, which means root with no login.<br>OpenSec is keeping its exploit private, and nobody reports it being<br>exploited yet.<br><br>Where the fixes are, as of today:<br><br>- Upstream: fixed in 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1.<br>- Debian trixie: fixed from 6.12.117. Bookworm&#x27;s default 6.1 kernel is<br>still vulnerable, but bookworm&#x27;s 6.12 kernel is fixed.<br>- Ubuntu: rated Critical (CVSS 9.8), and every supported release still<br>shows &quot;Vulnerable&quot;. No USN yet.<br>- Red Hat: Critical, no fix listed yet. Default RHEL doesn&#x27;t run nfsd at all.<br><br>So on Ubuntu, apt upgrade won&#x27;t help yet. First check whether you&#x27;re<br>exposed at all:<br><br>systemctl is-active nfs-server<br>sudo exportfs -v<br>cat /proc/fs/nfsd/versions<br><br>If nfs-server isn&#x27;t active and nothing is exported, this one doesn&#x27;t<br>affect that box. If the versions file shows +4.1 or +4.2, read on.<br><br>If you don&#x27;t need NFS on that machine, turn it off:<br><br>sudo systemctl disable --now nfs-server<br><br>If you do need it, make sure 2049 only answers your own clients. With<br>ufw, for example:<br><br>sudo ufw allow from 192.168.1.0/24 to any port 2049 proto tcp<br>sudo ufw deny 2049/tcp<br><br>(Change the subnet to your LAN, and check the rule order with sudo ufw<br>status numbered.) This is also Red Hat&#x27;s mitigation: disable the NFS<br>server if you don&#x27;t need it, or restrict port 2049 to trusted<br>networks.<br><br>One open question: no statement yet from TrueNAS SCALE,<br>OpenMediaVault, Unraid, or Synology - they all run Linux-based NFS<br>servers.<br><br>Sources:<br><br>- Ubuntu: https://ubuntu.com/security/CVE-2026-99362<br>- Debian tracker: https://security-tracker.debian.org/tracker/CVE-2026-99362<br>- Red Hat: https://access.redhat.com/security/cve/cve-2026-99362<br>- OpenSec write-up: https://opensec.in/blog/nfs2root-cve-2026-99362<br>- Reddit thread:<br>https://www.reddit.com/r/selfhosted/comments/1y5xjos/nfs2root_cve202699362_preauth_remote_root_in_the/<br><br>
+--------------------------------------------------------------------
+Cochise Linux Users Group Mailing List - cochiselinux@wxyz
+For more information:  https://cochiselinuxusergroup.org/
+Discord: https://discord.gg/ym2hCH5FSk
+Mailing List Archive: https://www.freelists.org/archive/cochiselinux
+To unsubscribe: //www.freelists.org/list/cochiselinux
+
+
+
+
+    </div>
+    <p style="font-size:0.8em; margin-bottom:0.25em;">
+        <a href="https://www.freelists.org/post/cochiselinux/News-NFS2ROOT-CVE202699362-preauth-remote-root-in-Linux-NFS-server" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> View original on FreeLists</a>
+    </p>
+</div>
+
+            {% endraw %}
+        </div>
+    </div>
+    <hr />
+<p style="text-align:center; font-size:0.9em;"><a href="../News-APT-vulnerability-CVE2026109518-High-severity-Ubuntu-fixes-available/"><i class="fa fa-chevron-left"></i> Previous thread</a> &middot; <a href="../News-Roundup-Mint-27-features-Ubuntu-Core-Desktop-Google-school-AI/">Next thread <i class="fa fa-chevron-right"></i></a></p>
+    <p style="text-align:center; font-size:0.9em;">
+        <a href="../"><i class="fa fa-archive"></i> Back to November 2026</a>
+    </p>
+</section>
