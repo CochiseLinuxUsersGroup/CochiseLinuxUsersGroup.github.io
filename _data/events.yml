@@ -14,13 +14,6 @@
 # Dates MUST be ISO + Phoenix is always -07:00 (no DST)
 # =============================================================================
 
-
-- date: 2026-12-10
-  time: "18:00:00-07:00"
-  time_display: "6pm"
-  display: "Dec 10"
-  title: "Ubuntu Hour"
-  location: "Carl's Jr."
 - date: 2026-12-22
   time: "17:00:00-07:00"
   time_display: "5pm"
