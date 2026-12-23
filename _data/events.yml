@@ -14,12 +14,6 @@
 # Dates MUST be ISO + Phoenix is always -07:00 (no DST)
 # =============================================================================
 
-- date: 2026-12-22
-  time: "17:00:00-07:00"
-  time_display: "5pm"
-  display: "Dec 22"
-  title: "CLUG Linux Workshop"
-  location: "Warrior Healing Center"
 - date: 2027-01-14
   time: "18:00:00-07:00"
   time_display: "6pm"
